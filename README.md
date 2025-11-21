@@ -14,7 +14,7 @@ Projeto de exemplo que demonstra aplicação de conceitos de **Big Data** com **
 - Python
 - PySpark
 - Google Colab (execução sugerida)
-- Pandas (apenas para apoio/visualização, opcional e não foi utilizado no escopo desse projeto)
+- Pandas (apenas para apoio/visualização, é opcional e não foi utilizado no escopo desse projeto)
 
 ## Estrutura do repositório
 ```
@@ -27,10 +27,12 @@ imdb-reviews-pyspark/
 │   └── processing.py
 │
 ├── data/
-│   └── imdb-reviews-pt-br.csv   # NÃO comitar, ok? são dados grandes no GitHub
+│   └── (coloque o CSV aqui para execução local)
 │
 └── README.md
 ```
+ - Importante: o dataset não está incluído no repositório por boas práticas (devido ao tamanho e direitos do autor).
+ - O notebook possui instruções para baixar o arquivo automaticamente.
 
 # Como rodar (Google Colab — recomendado, mais rápido sem instalação local)
 
@@ -53,19 +55,22 @@ imdb-reviews-pyspark/
    python src/processing.py
 
    ```
-   *Obs.: O processamento local exige mais memória; o Google Colab é a forma recomendada.
-   *Obs.:* o exemplo `__main__` no `processing.py` faz leituras básicas e imprime saídas; adapte caminhos conforme necessário.
+   Obs.: O processamento local exige mais memória; o Google Colab é a forma recomendada.
+   
+   Obs.: o exemplo `__main__` no `processing.py` faz leituras básicas e imprime saídas; adapte caminhos conforme necessário.
   
 
-## Principais funções -- explicação >> 
+## Principais funções rodando localmente | breve explicacão:
 - `sum_ids_by_sentiment(imdb_df)`: aplica `map` para `(sentiment, int(id))` e `reduceByKey` para somar IDs por sentimento.
 - `sum_word_counts_neg(imdb_df)`: filtra os reviews com sentimento negativo, conta palavras em `text_en` e `text_pt` via `map`, e soma os totais com `reduceByKey`.
 
-## Resultados esperados / Observações >> 
-- O projeto calcula a diferença entre o total de palavras em português e inglês em reviews negativos.
+## Resultados esperados | Observações: 
+- Total de palavras nos reviews negativos em português
+- Total de palavras nos reviews negativos em inglês
+- Diferença entre os idiomas
 - Dependendo do dataset, os números podem variar; o notebook contém códigos para exibir os totais e a diferença final.
 
 
 ## Créditos
-Projeto desenvolvido por Stephany Marchena — atividade acadêmica do UniNTER.  
+Projeto desenvolvido por Stephany Marchena — atividade acadêmica da Unniter.  
 Colab do projeto: https://colab.research.google.com/drive/1Lu78uAmCybcYXO9wg0tPJXMiDkqfOXjD?usp=sharing
